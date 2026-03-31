@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TG Mini Game</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: system-ui; 
+            text-align: center;
+            padding: 20px;
+            background: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+        }
+        button {
+            font-size: 24px;
+            padding: 12px 24px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 12px;
+            background: var(--tg-theme-button-color);
+            color: var(--tg-theme-button-text-color);
+        }
+        #score {
+            font-size: 48px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎲 Кликер</h1>
+    <p>Очки:</p>
+    <div id="score">0</div>
+    <button id="clickBtn">Кликни меня</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();  // сообщаем, что приложение загружено
+        tg.expand(); // разворачиваем на весь экран
+
+        let score = 0;
+        const scoreElem = document.getElementById('score');
+        const btn = document.getElementById('clickBtn');
+
+        btn.addEventListener('click', () => {
+            score++;
+            scoreElem.innerText = score;
+
+            // Отправляем данные боту при каждом клике (можно и по завершению)
+            tg.sendData(score.toString());
+        });
+    </script>
+</body>
+</html>
